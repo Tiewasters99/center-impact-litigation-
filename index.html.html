@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Center for Impact Litigation Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        nav {
+            margin-top: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(55, 48, 163, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23f8fafc" width="1200" height="400"/><path fill="%23e2e8f0" d="M0 400L50 380C100 360 200 320 300 300C400 280 500 280 600 290C700 300 800 320 900 310C1000 300 1100 260 1150 240L1200 220V400H0Z"/></svg>');
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #dc2626;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: #b91c1c;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 0.5rem;
+        }
+
+        .section h3 {
+            color: #3730a3;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        /* Practice Areas Grid */
+        .practice-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .practice-area {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #dc2626;
+            transition: transform 0.3s;
+        }
+
+        .practice-area:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .practice-area h4 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Current Cases */
+        .case {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #3730a3;
+        }
+
+        .case-title {
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-status {
+            background: #dc2626;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* AI Integration Section */
+        .ai-section {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: 2px solid #3730a3;
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .ai-feature {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .ai-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #3730a3;
+        }
+
+        /* Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #1e3a8a, #3730a3);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #f9fafb;
+        }
+
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .practice-areas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">Center for Impact Litigation Support</div>
+                    <div class="tagline">Empowering Justice Through Strategic Legal Support & Plaintiff Participation</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#practice-areas">Practice Areas</a></li>
+                        <li><a href="#current-cases">Current Cases</a></li>
+                        <li><a href="#support">Support</a></li>
+                        <li><a href="#ai-integration">AI Integration</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Fighting for Justice, Supporting Impact</h1>
+            <p>We provide critical human resources, financial support, and empowerment opportunities to plaintiffs and causes that would otherwise face insurmountable barriers in pursuing their legal rights.</p>
+            <a href="#support" class="cta-button">Support Our Work</a>
+            <a href="#about" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="about" class="section">
+            <h2>About the Center</h2>
+            <p>The Center for Impact Litigation Support was established to bridge the gap between meritorious legal claims and the resources needed to pursue them effectively. Working in partnership with <strong>Quainton Law, PLLC</strong>, we provide comprehensive support to plaintiffs facing significant legal challenges across critical areas of civil rights and constitutional law.</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">50-100%</span>
+                    <span class="stat-label">Litigation Cost Contribution Range</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">Individual Defendants in Complex Civil Rights Case</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Commitment to Plaintiff Empowerment</span>
+                </div>
+            </div>
+
+            <h3>Our Mission</h3>
+            <p>We believe that access to justice should not be determined by financial resources alone, and that constitutional rights must be vigorously defended against government overreach and institutional discrimination. Our center provides strategic support, human resources, and financial assistance to ensure that important constitutional and civil rights cases receive the attention and resources they deserve. Through our unique empowerment model, we transform plaintiffs from passive recipients of legal services into active participants in their own advocacy, building skills, knowledge, and agency while pursuing justice.</p>
+
+            <h3>Strategic Partnership & Federal Coordination</h3>
+            <p>Working closely with Quainton Law, PLLC, we ensure that supported cases receive experienced legal representation combined with the resources necessary for effective advocacy. Our cases often attract federal attention, as evidenced by Department of Justice amicus support in constitutional challenges with national significance.</p>
+        </section>
+
+        <section id="practice-areas" class="section">
+            <h2>Practice Areas</h2>
+            <p>Our expertise spans five critical areas of law where individual plaintiffs often face significant resource challenges when confronting institutional defendants.</p>
+            
+            <div class="practice-areas">
+                <div class="practice-area">
+                    <h4>🗣️ First Amendment Rights</h4>
+                    <p>Protecting fundamental freedoms of speech, expression, and assembly. We support cases involving government censorship, peaceful protest restrictions, and violations of free speech rights in public and private settings.</p>
+                </div>
+
+                <div class="practice-area">
+                    <h4>⛪ Religious Liberties</h4>
+                    <p>Defending the constitutional right to free exercise of religion against government overreach. Our work includes cases involving religious discrimination, restrictions on religious practices in private homes, violations of religious accommodation requirements, and challenges to vague ordinances that vest unbridled discretion in government officials. We address both facial and as-applied constitutional challenges under the First Amendment, RLUIPA, and related civil rights statutes.</p>
+                </div>
+
+                <div class="practice-area">
+                    <h4>🗳️ Election Integrity</h4>
+                    <p>Ensuring fair and transparent electoral processes. We support litigation challenging voting restrictions, election administration issues, and violations of voting rights that affect democratic participation.</p>
+                </div>
+
+                <div class="practice-area">
+                    <h4>♿ Disability Law</h4>
+                    <p>Advocating for individuals with disabilities facing discrimination and accessibility barriers, with particular expertise in "invisible" disabilities and systemic institutional failures. We focus on ADA compliance, reasonable accommodations, protection of disability rights in education and employment, and challenging arbitrary denials of accommodations. Our work includes class action litigation against well-resourced institutions that fail to provide adequate disability services despite substantial financial resources.</p>
+                </div>
+
+                <div class="practice-area">
+                    <h4>⚖️ Section 1983 & Constitutional Rights</h4>
+                    <p>Holding government officials accountable for constitutional violations through comprehensive civil rights litigation. Our work includes police misconduct, excessive force, deliberate indifference to serious medical needs, and systematic institutional failures. We pursue both individual liability and <em>Monell</em> claims challenging unconstitutional policies, practices, and customs of government entities. Our cases address the intersection of criminal justice, healthcare, and constitutional rights in institutional settings.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="current-cases" class="section">
+            <h2>Current Cases</h2>
+            <p>Our active litigation portfolio demonstrates our commitment to protecting constitutional rights across diverse legal challenges.</p>
+
+            <div class="case">
+                <div class="case-title">Grand v. City of University Heights</div>
+                <div class="case-status">On Appeal - Case No. 24-3876, U.S. Court of Appeals for the Sixth Circuit</div>
+                <p><strong>Area:</strong> Religious Liberties, First Amendment, RLUIPA, FACE Act, Due Process</p>
+                <p><strong>Issue:</strong> Daniel Grand, an Orthodox Jew, was denied the right to host small religious gatherings in his home for Shabbat and High Holidays. The City issued a cease-and-desist order requiring him to obtain a Special Use Permit—a condition never before imposed on comparable secular activities. Mayor Michael Brennan's actions were explicitly grounded in his personal belief that Grand was "not credible," and the City subjected Grand to an unprecedented quasi-judicial hearing process.</p>
+                <p><strong>Constitutional Violations:</strong> The case involves facial and as-applied challenges under the First and Fourteenth Amendments, the Religious Land Use and Institutionalized Persons Act (RLUIPA), and the Freedom of Access to Clinic Entrances (FACE) Act. The city's ordinance is facially invalid due to vagueness and overbreadth, placing unbridled discretion in government officials' hands.</p>
+                <p><strong>Government Overreach:</strong> In a particularly troubling "March 23 Edict," Mayor Brennan encouraged citizens to monitor and report on Grand's activities, stating that any "congregating" at Grand's residence for activities "consistent with those" of a house of assembly would be prosecuted with "all appropriate remedies in court."</p>
+                <p><strong>Federal Support:</strong> The U.S. Department of Justice filed an amicus brief supporting Grand, emphasizing the case's national significance for religious liberty protections and RLUIPA interpretation.</p>
+                <p><strong>Current Status:</strong> Reply brief filed July 21, 2025, challenging the district court's sua sponte dismissal and arguing that Grand's claims are ripe for review given the ongoing constitutional injuries and chilling effects on religious exercise.</p>
+            </div>
+
+            <div class="case">
+                <div class="case-title">DeCamara v. Bryn Mawr College</div>
+                <div class="case-status">Active Class Action - Case No. 2:25-cv-002287-MAK, E.D. Pa.</div>
+                <p><strong>Area:</strong> Disability Law, ADA Title III, Civil Rights</p>
+                <p><strong>Issue:</strong> Class action representing students with "invisible" disabilities against Bryn Mawr College, one of the prestigious "Seven Sisters" institutions. Six named plaintiffs challenge systematic discrimination by a college with a $1.1 billion endowment that allocates less than $250,000 annually (0.1% of revenue) to disability services while generating $46.8 million in net income.</p>
+                <p><strong>Systemic Failures:</strong> The complaint documents deliberate indifference through gross understaffing (2-person Access Services department), arbitrary denial of accommodations by Director Deborah Alder, complete inaccessibility of key campus buildings (including exclusion from graduation traditions), inadequate dietary accommodations, and retaliation against student disability advocates.</p>
+                <p><strong>Financial Disparity:</strong> Bryn Mawr's chief investment officer earns over $1 million annually—more than four times the entire Access Services budget—demonstrating institutional priorities that place investment management above disability rights compliance.</p>
+                <p><strong>Legal Claims:</strong> ADA Title III violations, negligent infliction of emotional distress, breach of contract. Seeking injunctive relief and monetary damages for 10-20% of the student body estimated to have disabilities requiring accommodations.</p>
+                <p><strong>Impact:</strong> Case challenges fundamental accessibility failures at elite institutions and has potential to establish crucial precedents for disability accommodations in higher education, particularly regarding "invisible" disabilities.</p>
+            </div>
+
+            <div class="case">
+                <div class="case-title">Fleming v. City of New York (Rikers Island Case)</div>
+                <div class="case-status">Federal Civil Rights Litigation - Case No. 1:18-cv-4866, S.D.N.Y.</div>
+                <p><strong>Area:</strong> Section 1983, Constitutional Rights, Institutional Violence, Medical Malpractice</p>
+                <p><strong>Tragic Facts:</strong> Patrick Fleming, a 28-year-old mentally ill African-American man, was held at Rikers Island for five years without trial on baseless charges. He suffered repeated brutal assaults under color of law so severe his right testicle required removal, was diagnosed with testicular cancer, yet continued to face systematic abuse including solitary confinement without proper mental health treatment.</p>
+                <p><strong>Institutional Failures:</strong> Multiple defendants include the City of New York, DOC, Commissioner Joseph Ponte, numerous correctional officers, Corizon Health (private medical contractor), NYC Health + Hospitals, and individual doctors who were deliberately indifferent to Patrick's serious medical needs. Patrick was administered excessive opioids that masked his life-threatening condition while essential surgery was inexplicably delayed.</p>
+                <p><strong>Legal Significance:</strong> Comprehensive civil rights action including First, Fourth, Sixth, and Fourteenth Amendment violations, ADA Title II claims, Rehabilitation Act violations, and critically important <em>Monell</em> claims challenging institutional policies and practices. The Court's allowance of both individual and <em>Monell</em> claims to proceed together demonstrates the strength of the systematic constitutional violations alleged.</p>
+                <p><strong>Tragic Outcome:</strong> Patrick was finally permitted to plead to time served after five years, but continued medical neglect at Elmhurst Hospital led to undiagnosed internal bleeding and organ failure. He died on June 20, 2017, never having been tried for the charges against him.</p>
+                <p><strong>Impact:</strong> This case exposes the intersection of criminal justice, healthcare, and civil rights failures, seeking accountability for systematic institutional violence and deliberate indifference to constitutional rights at one of America's most notorious jail complexes.</p>
+            </div>
+        </section>
+
+        <section id="how-we-help" class="section">
+            <h2>How We Support Your Case</h2>
+            
+            <h3>Flexible Financial Support</h3>
+            <p>We typically contribute 50% of litigation costs, including court fees, expert witness expenses, deposition costs, and other case-related expenses. For cases with exceptional impact potential or particularly deserving circumstances, we aim to support up to 100% of litigation costs, ensuring that financial barriers never prevent meritorious cases from moving forward.</p>
+
+            <h3>Empowerment Through Participation</h3>
+            <p>We offer plaintiffs the unique opportunity to work as paralegals and interns on their own cases, creating a structure of empowerment we believe can transform impact litigation. This approach not only provides valuable work experience and legal education, but ensures plaintiffs remain deeply engaged in their own advocacy while contributing meaningfully to the litigation process.</p>
+
+            <h3>Comprehensive Human Resources</h3>
+            <p>Our team provides extensive support including legal research, case strategy development, expert witness coordination, and litigation support services that many plaintiffs cannot afford independently. We combine professional legal expertise with plaintiff empowerment to create a collaborative approach to justice.</p>
+
+            <h3>Complex Institutional Litigation</h3>
+            <p>Our cases often involve multiple defendants, complex constitutional theories, and systematic institutional failures. We have experience with <em>Monell</em> claims challenging government policies and practices, multi-jurisdictional litigation involving federal and state courts, and cases requiring extensive medical expert testimony. Our approach combines meticulous factual development with sophisticated legal theory to hold powerful institutions accountable.</p>
+
+            <h3>Constitutional Litigation Expertise</h3>
+            <p>Our legal team brings sophisticated constitutional analysis to every case, including facial and as-applied challenges to unconstitutional laws, procedural due process violations, complex appellate advocacy, and particularly important <em>Monell</em> claims that challenge institutional policies and practices rather than just individual bad actors. We understand the nuances of ripeness doctrine, justiciability requirements, federal civil rights enforcement, and the complex intersection of criminal justice, healthcare, and constitutional law in institutional settings.</p>
+
+            <h3>Comprehensive Case Development</h3>
+            <p>Our approach to impact litigation involves thorough factual development, statistical analysis, and compelling narrative construction. We document systemic violations through detailed investigation, photographic evidence, financial analysis, and expert testimony. Our complaints tell powerful stories that demonstrate not just legal violations, but the human impact of institutional indifference to constitutional and civil rights.</p>
+
+            <h3>Strategic Partnership</h3>
+            <p>Working closely with Quainton Law, PLLC, we ensure that supported cases receive experienced legal representation combined with the resources necessary for effective advocacy against well-resourced institutional defendants.</p>
+
+            <h3>Case Evaluation Criteria</h3>
+            <p>We evaluate potential cases based on their constitutional significance, likelihood of success, impact potential, and the plaintiff's need for support. Priority is given to cases that could establish important precedents, protect fundamental rights, or challenge systematic institutional failures.</p>
+        </section>
+
+        <section id="support" class="section">
+            <h2>Support Impact Litigation</h2>
+            <p>The Center for Impact Litigation Support depends on the generosity of individuals and organizations who believe that access to justice should not be determined by financial resources. Your support enables us to take on powerful institutions and fight for constitutional rights.</p>
+
+            <h3>General Support</h3>
+            <p>Unrestricted donations allow us to support our most pressing cases, invest in new litigation opportunities, and maintain the infrastructure necessary for complex constitutional litigation. General supporters receive quarterly updates on our overall impact and recent case developments.</p>
+
+            <h3>Case-Specific Support</h3>
+            <p>You can dedicate your support to specific active cases that align with your interests and values. Case-specific donors become part of our litigation community, receiving regular updates on:</p>
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <div class="ai-icon">📋</div>
+                    <h4>Case Developments</h4>
+                    <p>Regular updates on legal strategy, court proceedings, and significant milestones in your supported case.</p>
+                </div>
+                <div class="ai-feature">
+                    <div class="ai-icon">📄</div>
+                    <h4>Court Filings</h4>
+                    <p>Access to major briefs, motions, and court orders as they're filed, with explanatory commentary.</p>
+                </div>
+                <div class="ai-feature">
+                    <div class="ai-icon">📰</div>
+                    <h4>Media Coverage</h4>
+                    <p>Links to press mentions, news articles, and media coverage of your supported case.</p>
+                </div>
+                <div class="ai-feature">
+                    <div class="ai-icon">⚖️</div>
+                    <h4>Legal Analysis</h4>
+                    <p>Expert commentary on the broader legal implications and precedential value of case outcomes.</p>
+                </div>
+            </div>
+
+            <h3>Why Your Support Matters</h3>
+            <p>Impact litigation requires substantial resources to challenge well-funded institutional defendants. Expert witnesses, extensive discovery, appellate advocacy, and multi-year litigation campaigns demand financial support that most individual plaintiffs cannot provide. Your contribution directly enables constitutional rights enforcement and systemic reform.</p>
+
+            <div style="text-align: center; margin: 2rem 0;">
+                <a href="#contact" class="cta-button">Contact Us to Support a Case</a>
+                <a href="#contact" class="cta-button">Make a General Donation</a>
+            </div>
+        </section>
+
+        <section id="ai-integration" class="section ai-section">
+            <h2>AI-Enhanced Legal Support</h2>
+            <p>While our mission predates the current AI revolution, we recognize the transformative potential of artificial intelligence in leveling the playing field for plaintiffs facing well-resourced defendants. Our AI integration focuses on practical applications that enhance case preparation and strategy.</p>
+
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <div class="ai-icon">📊</div>
+                    <h4>Statistical & Data Analysis</h4>
+                    <p>AI-powered analysis of demographic data, institutional financial records, and statistical patterns to support systemic discrimination claims.</p>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="ai-icon">📝</div>
+                    <h4>Medical Records Analysis</h4>
+                    <p>Comprehensive analysis of complex medical records, institutional policies, and healthcare delivery systems to identify patterns of deliberate indifference and systematic constitutional violations.</p>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="ai-icon">💡</div>
+                    <h4>Plaintiff Training & Empowerment</h4>
+                    <p>Training systems and resources to enable plaintiffs to work as paralegals and interns on their own cases, building skills while advancing their litigation.</p>
+                </div>
+
+                <div class="ai-feature">
+                    <div class="ai-icon">🔍</div>
+                    <h4>Evidence Documentation</h4>
+                    <p>Comprehensive evidence gathering including photographic documentation, financial analysis, and systematic tracking of institutional practices and policies.</p>
+                </div>
+            </div>
+
+            <h3>Ethical AI Implementation</h3>
+            <p>Our AI integration maintains the highest ethical standards, ensuring that technology enhances rather than replaces human judgment in legal decision-making. All AI tools are used to support attorney analysis and never as a substitute for professional legal expertise.</p>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>Center for Impact Litigation Support</p>
+                    <p>In partnership with Quainton Law, PLLC</p>
+                    <a href="mailto:info@centerforlitigationsupport.com">info@centerforlitigationsupport.com</a>
+                    <a href="tel:+1-212-419-0575">+1 (212) 419-0575</a>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">Representing plaintiffs in complex civil rights litigation</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Practice Areas</h4>
+                    <a href="#practice-areas">First Amendment Rights</a>
+                    <a href="#practice-areas">Religious Liberties</a>
+                    <a href="#practice-areas">Election Integrity</a>
+                    <a href="#practice-areas">Disability Law</a>
+                    <a href="#practice-areas">Section 1983 Cases</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support Our Work</h4>
+                    <a href="#support">General Support</a>
+                    <a href="#support">Case-Specific Donations</a>
+                    <a href="#current-cases">Current Cases</a>
+                    <a href="#how-we-help">How We Help</a>
+                    <a href="#contact">Volunteer Opportunities</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#ai-integration">AI Integration</a>
+                    <a href="#support">Donor Updates</a>
+                    <a href="#">Case Evaluation Request</a>
+                    <a href="#">Legal Resources</a>
+                    <a href="#">News & Updates</a>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; margin-top: 2rem; text-align: center;">
+                <p>&copy; 2025 Center for Impact Litigation Support. All rights reserved.</p>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">
+                    Website: centerforlitigationsupport.com | 
+                    <a href="#" style="color: #d1d5db;">Privacy Policy</a> | 
+                    <a href="#" style="color: #d1d5db;">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(section);
+        });
+
+        // Interactive statistics counter
+        function animateCounter(element, target, duration = 2000) {
+            const originalText = element.textContent;
+            
+            // Handle special cases for ranges and percentages
+            if (originalText.includes('-')) {
+                // For ranges like "50-100%", just animate to final display
+                element.textContent = originalText;
+                return;
+            }
+            
+            let start = 0;
+            const targetNum = parseInt(originalText);
+            const isPercentage = originalText.includes('%');
+            const increment = targetNum / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < targetNum) {
+                    element.textContent = Math.floor(start) + (isPercentage ? '%' : '');
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = originalText;
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Animate stats when they come into view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    const originalText = number.textContent;
+                    
+                    // Handle different stat formats
+                    if (originalText.includes('-') || !originalText.match(/^\d+/)) {
+                        // For ranges or non-numeric stats, just display
+                        number.textContent = originalText;
+                    } else {
+                        // For numeric stats, animate
+                        const value = parseInt(originalText);
+                        animateCounter(number, value);
+                    }
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stat').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
